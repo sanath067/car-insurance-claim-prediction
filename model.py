@@ -5,8 +5,6 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, roc_auc_score, roc_curve
-import matplotlib.pyplot as plt
-import seaborn as sns
 from sklearn.impute import SimpleImputer
 import joblib
 import os
@@ -224,7 +222,7 @@ def predict_claim_probability(input_data):
         df = df[feature_names]
         
         # Scale features
-        X_scaled = scaler.transform(df)
+        X_scaled = pd.DataFrame(scaler.transform(df), columns=feature_names)
         
         # Make prediction
         probability = model.predict_proba(X_scaled)[0][1]
@@ -243,13 +241,13 @@ def predict_claim_probability(input_data):
 # Test the prediction function
 print("\n🧪 Step 11: Testing Prediction Function...")
 sample_data = {
-    'AGE': 45,
-    'GENDER': 'Male',
+    'AGE': '40-64',
+    'GENDER': 'male',
     'RACE': 'majority',
     'DRIVING_EXPERIENCE': '10-19y',
     'EDUCATION': 'high school',
     'INCOME': 'upper class',
-    'CREDIT_SCORE': 750,
+    'CREDIT_SCORE': 0.82,
     'VEHICLE_OWNERSHIP': 1,
     'VEHICLE_YEAR': 'before 2015',
     'MARRIED': 1,

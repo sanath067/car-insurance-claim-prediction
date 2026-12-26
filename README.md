@@ -6,7 +6,7 @@ This project predicts whether a customer is likely to make a car insurance claim
 ## Features
 - Data preprocessing and cleaning
 - Machine learning model for claim prediction
-- Trained model saved using Pickle
+- Trained model saved using Joblib
 - User-friendly web interface
 - Model performance evaluation with confusion matrix
 
@@ -16,17 +16,17 @@ This project predicts whether a customer is likely to make a car insurance claim
 - Pandas
 - NumPy
 - Scikit-learn
-- Pickle
+- Joblib
 - HTML
 
 ## Project Structure
 
 ├── app.py  
 ├── model.py  
-├── model.pkl  
 ├── Car_Insurance_claim.csv  
-├── templates/  
-├── artifacts/  
+├── templates/index.html  
+├── artifacts/ (trained model files)  
+├── render.yaml (deployment settings)  
 ├── requirements.txt  
 ├── confusion_matrix.png  
 └── sampledataset.py
@@ -46,7 +46,19 @@ pip install -r requirements.txt
 python app.py
 ```
 
-4. Open the application in your browser.
+4. Open http://127.0.0.1:5000 in your browser.
+
+The trained model is included. To retrain it, run `python model.py`.
+
+## Deployment
+
+The app runs in production with:
+
+```bash
+gunicorn app:app
+```
+
+`render.yaml` contains the settings for deploying to Render.
 
 ## Results
 The model predicts whether a customer is likely to file a car insurance claim based on the input details. Performance was evaluated using a confusion matrix.
