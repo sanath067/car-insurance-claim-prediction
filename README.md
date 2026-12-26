@@ -1,5 +1,7 @@
 # Car Insurance Claim Prediction
 
+**Live demo:** https://car-insurance-claim-prediction-7nwr.onrender.com (the first visit may be slow while the app wakes up)
+
 ## Overview
 This project predicts whether a customer is likely to make a car insurance claim using machine learning. It includes data preprocessing, model training, performance evaluation, and a simple web interface for making predictions.
 
